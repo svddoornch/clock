@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clock</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" type="image/svg+xml" href="icon.svg">
+</head>
+<body class="theme-light">
+    <button id="settings-toggle" aria-label="Toggle Settings">⚙️</button>
+
+    <div id="settings-panel" class="hidden">
+        <h2>Settings</h2>
+
+        <div class="setting-group">
+            <label><input type="checkbox" id="show-analog" checked> Show Analog</label>
+            <label><input type="checkbox" id="show-digital" checked> Show Digital</label>
+            <label><input type="checkbox" id="show-seconds" checked> Show Seconds</label>
+        </div>
+
+        <div class="setting-group">
+            <p class="setting-label">Theme</p>
+            <div class="theme-picker">
+                <button class="theme-btn active" data-theme="light">☀️ Light</button>
+                <button class="theme-btn" data-theme="dark">🌙 Dark</button>
+                <button class="theme-btn" data-theme="red">🔴 Red</button>
+            </div>
+        </div>
+
+        <button id="reset-settings">Reset Defaults</button>
+
+        <div class="stats-section">
+            <h3>Stats</h3>
+            <p>Device ID: <span id="stat-device-id">…</span></p>
+            <p>Times Opened: <span id="stat-times">0</span></p>
+            <p>Duration: <span id="stat-duration">0s</span></p>
+
+            <div class="nudge-actions">
+                <a id="share-link" href="#" target="_blank" class="action-btn">Share App</a>
+                <a id="coffee-link" href="#" target="_blank" class="action-btn coffee-btn">☕ Buy me a coffee</a>
+            </div>
+        </div>
+
+        <p class="version-tag">v1.2 · 2026-03-14 08:41</p>
+    </div>
+
+    <main class="clock-wrapper">
+        <div id="analog-clock">
+            <svg id="clock-svg" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="48" class="clock-face" />
+                <g id="clock-marks"></g>
+                <g transform="translate(50, 50)">
+                    <line x1="0" y1="0" x2="0" y2="-25" class="hand hour-hand" />
+                    <line x1="0" y1="0" x2="0" y2="-35" class="hand minute-hand" />
+                    <line x1="0" y1="0" x2="0" y2="-40" class="hand second-hand" />
+                    <circle cx="0" cy="0" r="2" class="center-dot" />
+                </g>
+            </svg>
+        </div>
+
+        <!-- Digital clock is a sibling so it can be shown/hidden independently -->
+        <div id="digital-clock">
+            <span id="time-display">00:00</span>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,277 @@
+/* ── Themes ─────────────────────────────────────────── */
+:root {
+    --font: 'Inter', system-ui, sans-serif;
+    --transition: background-color 0.4s, color 0.4s;
+}
+
+.theme-light {
+    --bg:       #f0efea;
+    --fg:       #1a1a1a;
+    --accent:   #c0392b;
+    --panel-bg: rgba(255,255,255,0.92);
+}
+
+.theme-dark {
+    --bg:       #111111;
+    --fg:       #e8e8e8;
+    --accent:   #e74c3c;
+    --panel-bg: rgba(30,30,30,0.92);
+}
+
+.theme-red {
+    --bg:       #1a0000;
+    --fg:       #ff4444;
+    --accent:   #ff6600;
+    --panel-bg: rgba(40,0,0,0.92);
+}
+
+/* ── Reset ──────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Body / App Shell ───────────────────────────────── */
+body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--fg);
+    height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+/* ── Settings Toggle ────────────────────────────────── */
+#settings-toggle {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    z-index: 200;
+    opacity: 0.45;
+    transition: opacity 0.2s;
+}
+#settings-toggle:hover { opacity: 1; }
+
+/* ── Settings Panel ─────────────────────────────────── */
+#settings-panel {
+    position: fixed;
+    top: 58px;
+    right: 18px;
+    width: 270px;
+    background: var(--panel-bg);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(128,128,128,0.15);
+    border-radius: 14px;
+    padding: 22px;
+    z-index: 150;
+    color: var(--fg);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+    transition: opacity 0.25s, transform 0.25s;
+}
+#settings-panel.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-8px);
+}
+#settings-panel h2 {
+    font-size: 1rem;
+    font-weight: 400;
+    margin-bottom: 16px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    opacity: 0.55;
+}
+
+/* ── Setting Groups ─────────────────────────────────── */
+.setting-group {
+    margin-bottom: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+.setting-group label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+.setting-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    opacity: 0.5;
+    margin-bottom: 2px;
+}
+
+/* ── Theme Picker ───────────────────────────────────── */
+.theme-picker {
+    display: flex;
+    gap: 8px;
+}
+.theme-btn {
+    flex: 1;
+    padding: 7px 4px;
+    border: 1.5px solid rgba(128,128,128,0.25);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--fg);
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+.theme-btn.active {
+    border-color: var(--fg);
+    background: var(--fg);
+    color: var(--bg);
+}
+
+/* ── Reset Button ───────────────────────────────────── */
+#reset-settings {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid rgba(128,128,128,0.25);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--fg);
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background 0.2s;
+}
+#reset-settings:hover { background: rgba(128,128,128,0.1); }
+
+.version-tag {
+    margin-top: 14px;
+    text-align: center;
+    font-size: 0.72rem;
+    opacity: 0.35;
+    letter-spacing: 0.04em;
+}
+/* ── Stats Section ──────────────────────────────────── */
+.stats-section {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(128,128,128,0.15);
+    font-size: 0.85rem;
+}
+.stats-section h3 {
+    font-size: 0.8rem;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    opacity: 0.5;
+    margin-bottom: 8px;
+}
+.stats-section p {
+    margin-bottom: 5px;
+    opacity: 0.7;
+}
+
+.nudge-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 14px;
+}
+.action-btn {
+    display: block;
+    text-align: center;
+    padding: 9px;
+    background: var(--fg);
+    color: var(--bg);
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    transition: opacity 0.2s;
+}
+.action-btn:hover { opacity: 0.82; }
+.coffee-btn {
+    background: #FFDD00;
+    color: #000;
+    font-weight: 600;
+}
+
+/* ── Clock Wrapper ───────────────────────────────────── */
+.clock-wrapper {
+    position: relative;         /* digital clock positions relative to this */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100vw;
+    height: 100dvh;
+}
+
+/* ── Analog Clock container ─────────────────────────── */
+#analog-clock {
+    position: relative;
+    width: 50vmin;
+    height: 50vmin;
+    flex-shrink: 0;
+}
+
+#clock-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+/* ── Digital Overlay (analog + digital both shown) ──── */
+#digital-clock {
+    position: absolute;
+    /* Center horizontally over the analog clock.
+       analog = 50vmin wide, centered in viewport.
+       So left edge is at 50vw - 25vmin, right at 50vw + 25vmin.
+       We position relative to .clock-wrapper. */
+    left: 50%;
+    top: calc(50% + 50vmin * 0.22);   /* ~lower third of clock face */
+    transform: translateX(-50%);
+    width: 25vmin;                    /* 50% of 50vmin analog */
+    text-align: center;
+    font-size: 5vmin;
+    font-weight: 200;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.03em;
+    color: var(--fg);
+    pointer-events: none;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+/* ── Solo Digital (no analog) ───────────────────────── */
+body.no-analog #digital-clock {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: auto;
+    font-size: 25vmin;              /* 25% of smallest viewport dimension */
+}
+
+/* ── SVG Elements ───────────────────────────────────── */
+.clock-face {
+    fill: none;
+    stroke: var(--fg);
+    stroke-width: 1.5;
+}
+.hand {
+    stroke: var(--fg);
+    stroke-linecap: round;
+}
+.hour-hand   { stroke-width: 3.5; }
+.minute-hand { stroke-width: 2; }
+.second-hand {
+    stroke: var(--accent);
+    stroke-width: 1.2;
+}
+.center-dot  { fill: var(--fg); }
+.clock-mark  { stroke: var(--fg); stroke-width: 1; }
+.clock-mark-minor { stroke: var(--fg); stroke-width: 0.5; opacity: 0.4; }
+
+/* ── Hidden State ───────────────────────────────────── */
+.hidden-component { display: none !important; }
